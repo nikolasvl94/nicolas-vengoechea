@@ -1,0 +1,142 @@
+/* ==========================================
+   RESETEO GENERAL Y ESTILOS BASE
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f7f6;
+    color: #333;
+    padding-bottom: 50px;
+}
+
+h1, p {
+    text-align: center;
+    margin: 20px auto;
+    max-width: 800px;
+}
+h2, p {
+    text-align: center;
+    margin: 20px auto;
+    max-width: 800px;
+}
+
+/* ==========================================
+   ACCESIBILIDAD: Saltar al contenido principal
+   ========================================== */
+
+
+.skip-link:focus {
+    top: 10px; /* Se vuelve visible sólo al presionar 'TAB' */
+    outline: 2px solid #333;
+}
+
+/* ==========================================
+   NAVEGACIÓN (Usa Flexbox y 4 propiedades)
+   ========================================== */
+.menu-navegacion {
+    display: flex;                  /* Propiedad 1: Layout Flexbox */
+    justify-content: space-between; /* Propiedad 2: Distribución de espacio */
+    align-items: center;            /* Propiedad 3: Alineación vertical */
+    background-color: #2c3e50;      /* Propiedad 4: Color de fondo */
+    padding: 15px 5%;
+}
+
+.menu-navegacion .logo {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.enlaces-nav {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.enlaces-nav a {
+    color: #bdc3c7;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: all 0.3s ease; /* Permite una transición suave para el hover */
+}
+
+/* INTERESANTE: Pseudo-clase Hover con Transición Animada */
+.enlaces-nav a:hover {
+    color: #ffffff;
+    background-color: #34495e;
+    transform: scale(1.05); /* Efecto visual de aumento de tamaño */
+}
+
+.enlaces-nav a.activo {
+    color: #ffffff;
+    border-bottom: 3px solid #3498db;
+    border-radius: 0;
+}
+
+/* ==========================================
+   MODELO DE CAJA EN IMÁGENES
+   ========================================== */
+.imagen-box {
+    width: 100%;
+    max-width: 350px;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+    
+    /* Requisitos obligatorios del modelo de caja */
+    border: 6px solid #ffffff;       /* Border */
+    padding: 10px;                   /* Padding */
+    border-radius: 8px;              /* Border-radius */
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ==========================================
+   PROPIEDAD GRID (Mínimo 2 columnas)
+   ========================================== */
+.contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Crea columnas dinámicas (2, 3 o más según pantalla) */
+    gap: 20px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ==========================================
+   PROPIEDAD FLEX (Contenedor de fotos)
+   ========================================== */
+.contenedor-flex-fotos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* ==========================================
+   SELECTOR AVANZADO: nth-child
+   ========================================== */
+/* Modifica dinámicamente el radio de los bordes según la posición de la imagen */
+.contenedor-flex-fotos .imagen-box:nth-child(1) {
+    border-radius: 50px 0 50px 0;
+}
+
+.contenedor-flex-fotos .imagen-box:nth-child(2) {
+    border-radius: 0 50px 0 50px;
+}
+
+.contenedor-flex-fotos .imagen-box:nth-child(3) {
+    border-radius: 50% 50% 0 0;
+}
